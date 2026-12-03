@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf3ec">
+<meta name="description" content="صفحة أذكار الصباح والمساء مع عدّاد للتكرار وسجل يومي لمتابعة الأذكار.">
+<meta name="robots" content="index,follow">
+<title>أذكار المسلم 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#527b63;--green-dark:#345542;--cream:#fffdf7;--text:#35483b;--muted:#8b9b8d}
+body{font-family:"Cairo",sans-serif;background:linear-gradient(135deg,#edf5ed,#f8f1e5,#e3efe7,#f4f7ee);background-size:300% 300%;animation:bgFlow 18s ease infinite;color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
+@keyframes bgFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.background-shapes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.shape{position:absolute;border-radius:50%;filter:blur(1px);opacity:.55;animation:float 12s ease-in-out infinite}
+.shape.one{width:260px;height:260px;background:#cfe3d1;top:-75px;right:-70px}
+.shape.two{width:190px;height:190px;background:#f1dfbd;bottom:8%;left:-65px;animation-delay:-4s}
+.shape.three{width:115px;height:115px;background:#d6e6dd;top:45%;right:4%;animation-delay:-7s}
+.shape.four{width:75px;height:75px;background:#f2e6d3;top:25%;left:9%;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,-25px) rotate(12deg)}}
+header{text-align:center;padding:35px 15px 20px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:var(--cream);border-radius:22px;font-size:27px;margin-bottom:12px;box-shadow:0 8px 25px #34554212;animation:logoBob 3s ease-in-out infinite}
+@keyframes logoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+header h1{font-size:29px;color:var(--green-dark);font-weight:800}
+header p{color:var(--muted);font-size:14px;margin-top:5px}
+.date{display:inline-block;margin-top:15px;background:#ffffffb8;border:1px solid #dce8dc;border-radius:30px;padding:7px 17px;font-size:12px;color:var(--green)}
+.container{width:min(720px,92%);margin:10px auto 35px}
+.tabs{display:flex;gap:10px;background:#dfeae0c9;padding:7px;border-radius:20px;margin-bottom:18px;backdrop-filter:blur(8px)}
+.tab{flex:1;border:none;padding:13px 8px;border-radius:15px;background:transparent;color:#718575;font-family:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.tab.active{background:var(--cream);color:var(--green-dark);box-shadow:0 4px 12px #3455420d}
+.progress-card{background:#fffdf7eF;border:1px solid #ffffffb0;border-radius:25px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px;box-shadow:0 10px 30px #3455420b;backdrop-filter:blur(9px)}
+.progress-info h2{font-size:17px;color:var(--green-dark)}
+.progress-info p{color:var(--muted);font-size:12px;margin-top:5px}
+.progress-circle{width:75px;height:75px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--progress,0%),#e6eee6 0);position:relative;transition:background .35s}
+.progress-circle::before{content:"";position:absolute;inset:7px;background:var(--cream);border-radius:50%}
+.progress-circle span{position:relative;font-size:15px;font-weight:800;color:var(--green)}
+.azkar-list{display:grid;gap:15px}
+.zikr-card{background:#fffdf7ed;border-radius:24px;padding:22px 20px;border:1px solid #ffffffc9;box-shadow:0 8px 25px #34554208;transition:transform .22s,box-shadow .22s,background .22s;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.zikr-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #34554213}
+.zikr-card.done{background:#f3faf2f2;border-color:#d8ead8}
+.zikr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.zikr-number{background:#e8f1e7;color:var(--green);border-radius:12px;padding:5px 11px;font-size:12px;font-weight:700}
+.zikr-emoji{font-size:20px}
+.zikr-text{font-family:"Amiri",serif;font-size:25px;line-height:2;color:#35483b;text-align:center;padding:5px 0 18px}
+.zikr-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #edf1e9;padding-top:15px}
+.remaining{font-size:12px;color:var(--muted)}
+.count-btn{border:none;background:#e3efe2;color:var(--green-dark);border-radius:14px;padding:10px 20px;font-family:inherit;font-weight:800;cursor:pointer;transition:transform .15s,background .2s;position:relative;overflow:hidden}
+.count-btn:hover{background:#d4e6d3;transform:translateY(-2px)}
+.count-btn:active{transform:scale(.93)}
+.zikr-card.done .count-btn{background:var(--green);color:white}
+.count-btn.pulse{animation:tapPulse .32s ease}
+@keyframes tapPulse{0%{box-shadow:0 0 0 0 #7ca78777}100%{box-shadow:0 0 0 16px #7ca78700}}
+.spark{position:absolute;pointer-events:none;font-size:17px;animation:sparkUp .75s ease-out forwards;z-index:5}
+@keyframes sparkUp{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),-65px) scale(1.25) rotate(25deg)}}
+.section-footer{text-align:center;margin-top:20px}
+.records-button{position:fixed;left:12px;top:45%;transform:translateY(-50%);border:none;background:var(--green);color:white;border-radius:17px;padding:13px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px #34554230;z-index:20;writing-mode:vertical-rl;display:flex;align-items:center;gap:8px}
+.records-button span{font-size:18px}
+.overlay{position:fixed;inset:0;background:#263b2d55;z-index:29;opacity:0;visibility:hidden;transition:.25s}
+.overlay.show{opacity:1;visibility:visible}
+.records-panel{position:fixed;top:0;left:-340px;width:min(320px,88%);height:100%;background:#fffdf7;z-index:30;padding:24px 18px;transition:left .3s ease;box-shadow:10px 0 35px #00000010;overflow-y:auto}
+.records-panel.show{left:0}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.panel-header h2{font-size:19px;color:var(--green-dark)}
+.close-btn{border:none;background:#edf4ed;color:var(--green);width:35px;height:35px;border-radius:12px;font-size:19px;cursor:pointer}
+.panel-subtitle{color:var(--muted);font-size:12px;margin-bottom:18px}
+.clear-records-btn{width:100%;border:1px solid #f0d9d5;background:#fff5f2;color:#b56b60;padding:12px;border-radius:15px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:18px;transition:.2s}
+.clear-records-btn:hover{background:#fce8e3}
+.record-item{background:#f3f7f0;border:1px solid #e5eee3;border-radius:17px;padding:13px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.record-date{font-size:12px;font-weight:700;color:var(--green-dark)}
+.record-status{font-size:11px;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.record-status.complete{background:#dceedd;color:#47734c}
+.record-status.incomplete{background:#f5ead5;color:#a17b38}
+.empty-records{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}
+footer{text-align:center;padding:18px 15px 25px;color:#91a092;font-size:12px}
+.creator{display:block;margin-top:7px;color:#587a61;font-weight:800;font-size:13px}
+.home-link{display:inline-block;margin-top:12px;text-decoration:none;color:var(--green);background:#ffffffa8;padding:9px 17px;border-radius:14px}
+@media(max-width:500px){header{padding-top:28px}header h1{font-size:25px}.container{width:90%}.progress-card{padding:17px}.zikr-card{padding:18px 15px}.zikr-text{font-size:23px}.records-button{left:7px;padding:11px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.count-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.undo-btn{border:1px solid #e2e8dd;background:#f7f8f1;color:#829184;border-radius:13px;padding:9px 12px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.undo-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}\n.undo-btn:hover{background:#f0e8d9;color:#8b7045;transform:translateY(-1px)}
+.undo-btn:active{transform:scale(.94)}
+.count-btn{min-width:95px}
+.zikr-card{isolation:isolate}
+.zikr-card::before{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:radial-gradient(circle,#e3eee1aa,transparent 70%);top:-70px;left:-55px;z-index:-1;pointer-events:none}
+
+</style>
+</head>
+<body>
+<div class="background-shapes" aria-hidden="true">
+  <span class="shape one"></span><span class="shape two"></span>
+  <span class="shape three"></span><span class="shape four"></span>
+</div>
+
+<header>
+  <div class="logo">🌿</div>
+  <h1>أذكار المسلم</h1>
+  <p>لحظات هادئة تملأ يومك بالذكر 🤍</p>
+  <div class="date" id="todayDate"></div>
+</header>
+
+<main class="container">
+  <div class="tabs">
+    <button class="tab active" id="morningTab" onclick="changeSection('morning')">🌤️ أذكار الصباح</button>
+    <button class="tab" id="eveningTab" onclick="changeSection('evening')">🌙 أذكار المساء</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-info">
+      <h2 id="sectionTitle">صباحك ذكر وطمأنينة 🌱</h2>
+      <p id="progressText">ابدأ يومك بذكر الله</p>
+    </div>
+    <div class="progress-circle" id="progressCircle"><span id="progressPercent">0%</span></div>
+  </div>
+
+  <div class="azkar-list" id="azkarList"></div>
+  <div class="section-footer">
+    
+  </div>
+</main>
+
+<button class="records-button" onclick="openRecords()" aria-controls="recordsPanel" aria-expanded="false"><span>📅</span>الأيام المسجلة</button>
+<div class="overlay" id="overlay" onclick="closeRecords()"></div>
+<aside class="records-panel" id="recordsPanel">
+  <div class="panel-header">
+    <h2>📅 سجل الأيام</h2>
+    <button class="close-btn" onclick="closeRecords()" aria-label="إغلاق سجل الأيام">×</button>
+  </div>
+  <p class="panel-subtitle">تابع أيامك مع الأذكار 🌿</p>
+  <button class="clear-records-btn" onclick="clearAllRecords()">🗑️ حذف الأيام المسجلة السابقة</button>
+  <div id="recordsList"></div>
+</aside>
+
+<footer>
+  <p>اللهم اجعل ألسنتنا عامرة بذكرك 🤍</p>
+  <span class="creator">تصميم محمد تامر ✨</span>
+  <a href="index.html" class="home-link">← العودة للرئيسية</a>
+</footer>
+
+<script>
+const STORAGE_KEY = "sob7aty_daily_azkar_v2";
+const morningAzkar = [
+ {text:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",count:1},
+ {text:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",count:1},
+ {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",count:1},
+ {text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",count:3},
+ {text:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",count:4},
+ {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",count:100},
+ {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",count:100},
+ {text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد",count:10},
+ {text:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ — آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ",count:1},
+ {text:"قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",count:3},
+ {text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",count:3},
+ {text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ",count:3},
+ {text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",count:3},
+ {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",count:7},
+ {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",count:1},
+ {text:"يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",count:1}
+];
+const eveningAzkar = [
+ {text:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",count:1},
+ {text:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",count:1},
+ {text:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",count:1},
+ {text:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",count:3},
+ {text:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",count:4},
+ {text:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",count:100},
+ {text:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",count:100},
+ {text:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد",count:10},
+ {text:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ — آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ",count:1},
+ {text:"قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",count:3},
+ {text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",count:3},
+ {text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ",count:3},
+ {text:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",count:3},
+ {text:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",count:7},
+ {text:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",count:1},
+ {text:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",count:3},
+ {text:"يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",count:1}
+];
+
+let currentSection="morning",todayData={},savedDays={};
+
+function getTodayKey(){
+ const now=new Date(),year=now.getFullYear();
+ const month=String(now.getMonth()+1).padStart(2,"0");
+ const day=String(now.getDate()).padStart(2,"0");
+ return `${year}-${month}-${day}`;
+}
+function formatDate(key){
+ const p=key.split("-");
+ return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]))
+  .toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function loadData(){
+ try{savedDays=JSON.parse(localStorage.getItem(STORAGE_KEY))?.days||{}}
+ catch(e){savedDays={}}
+ const today=getTodayKey();
+ if(!savedDays[today])savedDays[today]={morning:{},evening:{}};
+ todayData=savedDays[today];
+ if(!todayData.morning)todayData.morning={};
+ if(!todayData.evening)todayData.evening={};
+ saveData();
+}
+function saveData(){
+ savedDays[getTodayKey()]=todayData;
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({days:savedDays}));
+ }catch(error){
+  console.warn("تعذر حفظ التقدم على هذا المتصفح",error);
+  showStorageNotice();
+ }
+}
+function showStorageNotice(){
+ let notice=document.getElementById("storageNotice");
+ if(notice)return;
+ notice=document.createElement("div");
+ notice.id="storageNotice";
+ notice.setAttribute("role","status");
+ notice.style.cssText="max-width:720px;width:92%;margin:0 auto 14px;padding:11px 14px;border-radius:14px;background:#fff2df;color:#8b642c;font-size:12px;text-align:center";
+ notice.textContent="تنبيه: المتصفح لم يسمح بحفظ التقدم؛ قد لا يبقى بعد إغلاق الصفحة.";
+ document.querySelector("main").prepend(notice);
+}
+function getAzkar(){return currentSection==="morning"?morningAzkar:eveningAzkar}
+function getSectionProgress(section){
+ const list=section==="morning"?morningAzkar:eveningAzkar,counts=todayData[section]||{};
+ let completed=0,total=0;
+ list.forEach((z,i)=>{completed+=Math.min(Number(counts[i]||0),z.count);total+=z.count});
+ return{completed,total,percent:total?Math.round(completed/total*100):0};
+}
+function isDayComplete(day){
+ if(!day)return false;
+ return ["morning","evening"].every(section=>{
+  const list=section==="morning"?morningAzkar:eveningAzkar,counts=day[section]||{};
+  return list.every((z,i)=>Number(counts[i]||0)>=z.count);
+ });
+}
+function changeSection(section){
+ currentSection=section;
+ document.getElementById("morningTab").classList.toggle("active",section==="morning");
+ document.getElementById("eveningTab").classList.toggle("active",section==="evening");
+ document.getElementById("sectionTitle").textContent=section==="morning"?"صباحك ذكر وطمأنينة 🌱":"مساؤك سكينة وراحة 🌙";
+ renderAzkar();
+}
+function renderAzkar(){
+ const list=document.getElementById("azkarList"),azkar=getAzkar(),counts=todayData[currentSection]||{};
+ list.innerHTML="";
+ azkar.forEach((z,i)=>{
+  const current=Math.min(Number(counts[i]||0),z.count),done=current>=z.count;
+  const card=document.createElement("article");
+  card.className="zikr-card"+(done?" done":"");
+  card.innerHTML=`
+   <div class="zikr-top"><span class="zikr-number">الذكر ${i+1}</span><span class="zikr-emoji">${done?"🌸":"🤍"}</span></div>
+   <p class="zikr-text">${z.text}</p>
+   <div class="zikr-bottom">
+    <span class="remaining">${done?"أحسنت، اكتمل الذكر ✨":`المتبقي: ${z.count-current}`}</span>
+    <div class="count-controls">
+      <button class="undo-btn" onclick="decreaseCount(${i},this)" ${current===0?"disabled":""}>− تراجع</button>
+      <button class="count-btn" onclick="increaseCount(${i},this)">${done?"✓ تم":`${current} / ${z.count}`}</button>
+    </div>
+   </div>`;
+  list.appendChild(card);
+ });
+ updateProgress();
+}
+function makeSparkles(button){
+ const card=button.closest(".zikr-card");
+ const emojis=["✨","🌿","🤍","🌸","✦"];
+ for(let i=0;i<4;i++){
+  const spark=document.createElement("span");
+  spark.className="spark";
+  spark.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  spark.style.left=(20+Math.random()*60)+"%";
+  spark.style.top="65%";
+  spark.style.setProperty("--dx",(Math.random()*100-50)+"px");
+  card.appendChild(spark);
+  setTimeout(()=>spark.remove(),800);
+ }
+ button.classList.remove("pulse");
+ void button.offsetWidth;
+ button.classList.add("pulse");
+}
+function increaseCount(index,button){
+ const z=getAzkar()[index];
+ if(!todayData[currentSection])todayData[currentSection]={};
+ const count=Number(todayData[currentSection][index]||0);
+ if(count<z.count)todayData[currentSection][index]=count+1;
+ makeSparkles(button);
+ saveData();renderAzkar();renderRecords();
+}
+function decreaseCount(index,button){
+ const current=Number(todayData[currentSection]?.[index]||0);
+ if(current<=0)return;
+ todayData[currentSection][index]=current-1;
+ saveData();
+ renderAzkar();
+ renderRecords();
+}
+function updateProgress(){
+ const p=getSectionProgress(currentSection);
+ document.getElementById("progressPercent").textContent=p.percent+"%";
+ document.getElementById("progressCircle").style.setProperty("--progress",p.percent+"%");
+ document.getElementById("progressText").textContent=`${p.completed} من ${p.total} تكرارًا`;
+}
+function openRecords(){
+ renderRecords();
+ document.getElementById("recordsPanel").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+ document.querySelector(".records-button").setAttribute("aria-expanded","true");
+}
+function closeRecords(){
+ document.getElementById("recordsPanel").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+ document.querySelector(".records-button").setAttribute("aria-expanded","false");
+}
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeRecords();
+});
+function renderRecords(){
+ const target=document.getElementById("recordsList"),dates=Object.keys(savedDays).sort().reverse();
+ target.innerHTML="";
+ if(!dates.length){target.innerHTML='<div class="empty-records">🌿 سجل الأيام فارغ</div>';return}
+ dates.forEach(key=>{
+  const complete=isDayComplete(savedDays[key]),item=document.createElement("div");
+  item.className="record-item";
+  item.innerHTML=`<span class="record-date">${formatDate(key)}</span><span class="record-status ${complete?"complete":"incomplete"}">${complete?"✓ مكتمل اليوم":"○ غير مكتمل"}</span>`;
+  target.appendChild(item);
+ });
+}
+function clearAllRecords(){
+ if(!confirm("هل أنت متأكد من حذف الأيام المسجلة السابقة؟\nسيتم حذف الأيام السابقة، مع الاحتفاظ بتقدم اليوم الحالي."))return;
+ savedDays={};
+ savedDays[getTodayKey()]=todayData;
+ saveData();renderRecords();
+ alert("تم مسح سجل الأيام السابقة 🌿");
+}
+function updateDate(){document.getElementById("todayDate").textContent="📆 "+formatDate(getTodayKey())}
+loadData();updateDate();renderAzkar();renderRecords();
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){
+  const today=getTodayKey();
+  if(!savedDays[today]){
+   todayData={morning:{},evening:{}};
+   savedDays[today]=todayData;
+   saveData();
+   updateDate();
+   renderAzkar();
+   renderRecords();
+  }
+ }
+});
+</script>
+</body>
+</html>
