@@ -421,6 +421,79 @@ footer a {
   min-height: 120px;
 }
 
+
+
+
+
+
+
+
+
+
+.azkar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 18px 22px;
+
+    background: linear-gradient(135deg, #e8f3e9, #f8f5e9);
+    border: 1px solid #cbdcc8;
+    border-radius: 20px;
+
+    color: #244b38;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(36, 75, 56, 0.10);
+
+    transition: 0.3s ease;
+}
+
+.azkar-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(36, 75, 56, 0.18);
+    background: linear-gradient(135deg, #dceede, #f3ecd7);
+}
+
+.azkar-icon {
+    font-size: 32px;
+}
+
+.azkar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.azkar-text strong {
+    font-size: 18px;
+}
+
+.azkar-text small {
+    font-size: 13px;
+    color: #66816d;
+}
+
+.azkar-arrow {
+    font-size: 24px;
+    transition: 0.3s;
+}
+
+.azkar-link:hover .azkar-arrow {
+    transform: translateX(-5px);
+}
+
+@media (max-width: 500px) {
+    .azkar-link {
+        margin: 20px 12px;
+        padding: 15px;
+    }
+}
+
+
 .adminbtn {
   padding: 19px 18px;
   border: 0;
